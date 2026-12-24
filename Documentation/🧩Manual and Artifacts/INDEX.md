@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — EDITORS.Acoustic.Like.audio |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITORS.Acoustic.Like.audio — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITORS.Acoustic.Like.audio |
 <!-- /wiki:index -->
