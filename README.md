@@ -72,7 +72,7 @@ Published by `.github/workflows/deploy.yml` on every push to `main` and nightly,
 
 ```
 index.html        the page; the plan tile is an iframe of the CAD named in js/site.js, opened at #/drawing?host=acoustic
-js/site.js        the one config point: where the CAD and the parts catalogue are (site.published.js on the published site)
+js/site.js        the one config point: where the CAD and the BIM picker are (site.published.js on the published site)
 js/main.js        wires the store, the CAD link, the views and the compute engine together
 js/acoustics/     physics, no DOM: bands, materials, patterns, devices, room, elevations, patches, images, field,
                   analysis, layouts, symmetry, advisor, sbir, nulls, isolation, measure, multiSub, rack, windows, …
@@ -86,7 +86,7 @@ js/cad/           the bridge client (cadLink.js) and what the app draws into the
 js/ifc/           the .ifc twin: roomModel.js (the room in mm, and back), roomToIfc.js (write), ifcToRoom.js (read ours
                   or an architect's), props.js (APK_ properties both ways), placement.js (aim + tilt in an axis placement)
 css/              app.css, acoustx.css
-tests/            node --test: physics checked against closed forms, and the CAD contract (281 tests)
+tests/            node --test: physics checked against closed forms, and the CAD contract (341 tests)
 vendor/           cad.like.audio/contract/ — the CAD's published host@1 schema and samples, vendored unchanged;
                   apk-contracts/apk-ifc.js — contracts/src/ifc (ifcGuid + the STEP reader/writer), bundled
 scripts/          smoke-frame.mjs — the framed CAD is there and speaks host@1; vendor-ifc.mjs [--check] — rebuild
@@ -99,7 +99,7 @@ No build step and no dependencies: plain ES modules, served as they are. The rac
 ## Tests
 
 ```
-npm test          # node --test tests/*.test.mjs — 322 tests, about 10 s, no install needed
+npm test          # node --test tests/*.test.mjs — 341 tests, about 10 s, no install needed
 APK_IFC_PYTHON=/path/to/python-with-ifcopenshell npm test   # also runs the IfcOpenShell check of the .ifc twin
 ```
 
@@ -147,10 +147,17 @@ The ecosystem's rules for this app are written down in `Documentation/🏛Philos
 - **Physics has no DOM.** Everything in `js/acoustics/` is pure functions over plain data, which is what lets `tests/` import it straight into node and `js/compute/fieldWorker.js` run it off the main thread.
 - **Closed forms, then executed examples.** The tests check the physics against known answers (+6 dB flush, c/4d, Eyring T30, rigid-box modes), and the worked numbers in `Documentation/acoustics/` were produced by running the real functions.
 - **Three methods, each in its range.** Wave, scattering, energy and modal answers are computed side by side (`js/acoustics/field.js`, `images.js`, `analysis.js`); the Schroeder frequency (`room.js` `schroeder`) is printed by the advisor as the border between them.
-- **Fail loud, not plausible.** An unknown palette id becomes a warning, not drywall (`js/acoustics/patches.js`, `materials.js`); an empty parts catalogue leaves the rack to be typed in rather than guessed (`js/ui/rackPanel.js`).
+- **Fail loud, not plausible.** An unknown palette id becomes a warning, not drywall (`js/acoustics/patches.js`, `materials.js`); rack gear comes only from the BIM library, never typed (`js/ui/rackPanel.js`).
 - **Measurement outranks the model.** A WAV measured at the seat is read beside the model's RT60 (`js/acoustics/measure.js`).
 - **Cite, never certify.** Layouts are checked against ITU-R BS.2051 angles (`js/acoustics/layouts.js`), and certification is left to the Dolby Atmos Room Design Tool.
 - **No build.** Plain ES modules and `node --test`; `package.json` has no dependencies.
+
+## Manual, contracts and character
+
+- [Operator manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+- [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 4/4 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

@@ -38,13 +38,17 @@ The app never edits the drawing's geometry directly: what it adds to the CAD goe
 | `js/acoustics/` | physics, no DOM: bands, materials, patterns, devices, room, elevations, patches, images, field, analysis, layouts, symmetry, advisor, sbir, nulls, isolation, measure, multiSub, rack, windows, … |
 | `js/compute/` | sample grids, the job, the field worker, the engine |
 | `js/audio/` | ▶ Listen: the echogram as an impulse response, a clap through it |
-| `js/cad/` | the bridge client and what is drawn into the CAD |
+| `js/cad/` | the bridge client and what is drawn into the CAD (`marks/`, one module per drawing) |
+| `js/main/` | toolbar, width lanes, room library, CAD layers, tour, sessions, wizard |
+| `js/model/` | the store and the session file |
+| `js/ifc/` | the `.ifc` twin |
+| `js/views/`, `js/ui/` | drawing and controls |
 | `css/` | `app.css`, `acoustx.css` |
-| `tests/` | `node --test`, 281 tests against closed forms and the CAD contract |
+| `tests/` | `node --test`, 341 tests against closed forms and the CAD contract |
 | `vendor/cad.like.audio/contract/` | the CAD's published `host@1` schema, samples and `validate.mjs`, unchanged |
 | `scripts/smoke-frame.mjs` | the framed CAD is there and speaks host@1 (`npm run smoke:frame`) |
 | `Documentation/acoustics/`, `acoustic-x/` | books of their own; the app's help opens them, so they stay where they are |
 
 ## Running and testing
 
-Serve the folder beside `EDITORS.CAD.Like.audio/` (as `js/site.js` says) — the APK.audio desktop does this, as does any static server at `PODS/POD.THIN/Softapps/EDITORS/`. `npm test` runs the suite with no install (281 passed, 2026-10-30).
+Serve the folder beside `EDITORS.CAD.Like.audio/` (as `js/site.js` says) — the APK.audio desktop does this, as does any static server at `PODS/POD.THIN/Softapps/EDITORS/`. `npm test` runs the suite with no install (338 passed, 3 skipped, 2026-12-24).
