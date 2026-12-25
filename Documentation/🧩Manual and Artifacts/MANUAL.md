@@ -15,14 +15,14 @@ Figure 2. The first step of the wizard: the room shape.
 ## Before you start
 
 - You need a current browser.
-- The CAD editor must be built and served beside this folder. The address is in `js/site.js`.
+- You must build the CAD editor and serve it beside this folder. The address is in `js/site.js`.
 - For BIM parts you need the BIM library. Without it, the page uses the part figures that it carries.
 
 ## Start
 
 1. Open the tile **Acoustic Like Audio** in APK.audio.
 2. Or open `index.html` from a web server that also serves the CAD editor.
-3. Press **🧭 Wizard** to be led through a first room.
+3. Press **🧭 Wizard**. It guides you through a first room.
 
 ## Draw the room
 
